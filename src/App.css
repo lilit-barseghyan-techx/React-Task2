@@ -1,0 +1,311 @@
+/* Color variables for light and dark themes */
+:root {
+  --actions-hover-dark: #ffffff;
+  --app-bg-dark: #1e1e1e;
+  --app-bg-light: rgba(255, 255, 255, 0.9);
+  --bg-dark: #121212;
+  --bg-light: #f4f6f8;
+  --border-dark: #555;
+  --border-light: #ccc;
+  --button-dark: #8b5cf6;
+  --button-light: #4f46e5;
+  --button-text-dark: #121212;
+  --button-text-light: #fff;
+  --delete-hover-light: #dc2626;
+  --edit-hover-light: #2563eb;
+  --hover-button: rgba(139, 92, 246, 0.7);
+  --priority-high: rgba(220, 38, 38, 0.15);
+  --priority-high-dark: rgba(185, 28, 28, 0.35);
+  --priority-low: rgba(22, 163, 74, 0.15);
+  --priority-low-dark: rgba(5, 150, 105, 0.35);
+  --priority-medium: rgba(245, 158, 11, 0.15);
+  --priority-medium-dark: rgba(202, 138, 4, 0.35);
+  --text-dark: #f1f1f1;
+  --text-light: #222;
+  --todo-item-bg-dark: #2a2a2a;
+  --todo-item-bg-light: #f9f9f9;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Main app container */
+.app {
+  background: var(--app-bg-light);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin: 40px auto;
+  max-width: 650px;
+  padding: 25px;
+  transition: background 0.3s ease;
+}
+
+body.dark .app {
+  background: var(--app-bg-dark);
+}
+
+/* Header with theme toggle */
+.header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Todo input form */
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-form input,
+.todo-form select {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 10px;
+}
+
+body.dark .todo-form input,
+body.dark .todo-form select {
+  background: var(--app-bg-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--text-dark);
+}
+
+.todo-form input {
+  flex: 1;
+}
+
+.todo-form button {
+  background: var(--button-light);
+  border: none;
+  border-radius: 8px;
+  color: var(--button-text-light);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+body.dark .todo-form button {
+  background: var(--button-dark);
+  color: var(--button-text-dark);
+}
+
+.todo-form button:hover {
+  opacity: 0.9;
+}
+
+/* Filter buttons */
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.filter-bar button {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  color: inherit;
+  cursor: pointer;
+  flex: 1;
+  margin: 0 4px;
+  padding: 8px;
+}
+
+.filter-bar .active {
+  background: var(--button-light);
+  border-color: var(--button-light);
+  color: var(--button-text-light);
+}
+
+body.dark .filter-bar button {
+  border-color: var(--border-dark);
+  color: var(--text-dark);
+}
+
+body.dark .filter-bar button.active {
+  background: var(--button-dark);
+  border-color: var(--button-dark);
+  color: var(--button-text-dark);
+}
+
+body.dark .filter-bar button:hover {
+  background-color: var(--hover-button);
+}
+
+/* Todo list items */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  align-items: center;
+  background-color: var(--todo-item-bg-light);
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+body.dark .todo-item {
+  background-color: var(--todo-item-bg-dark);
+}
+
+.todo-item:hover {
+  transform: scale(1.01);
+}
+
+.todo-item.completed span {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* Priority color classes */
+.priority-low {
+  background-color: var(--priority-low);
+}
+.priority-medium {
+  background-color: var(--priority-medium);
+}
+.priority-high {
+  background-color: var(--priority-high);
+}
+
+body.dark .priority-low {
+  background-color: var(--priority-low-dark);
+}
+body.dark .priority-medium {
+  background-color: var(--priority-medium-dark);
+}
+body.dark .priority-high {
+  background-color: var(--priority-high-dark);
+}
+
+/* Action buttons (edit/delete) */
+.actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.actions button {
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font-size: 1rem;
+  justify-content: center;
+  opacity: 0.7;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Light mode hover colors */
+body.light .actions button.edit:hover {
+  color: var(--edit-hover-light);
+}
+
+body.light .actions button.delete:hover {
+  color: var(--delete-hover-light);
+}
+
+/* Dark mode hover colors */
+body.dark .actions button {
+  color: var(--text-dark);
+}
+
+body.dark .actions button:hover {
+  color: var(--actions-hover-dark);
+}
+
+.actions button:hover {
+  opacity: 1;
+}
+
+/* Empty state message */
+.empty {
+  margin-top: 30px;
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 600px) {
+  .app {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-bar button {
+    margin: 0;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .actions {
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .todo-label {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    flex: 1;
+    gap: 10px;
+  }
+}
